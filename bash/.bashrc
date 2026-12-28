@@ -8,7 +8,7 @@ fi
 
 # User specific aliases and functions
 if [ -d "$HOME"/.bashrc.d ]; then
-    for rc in "$HOME"/.bashrc.d/*; do
+    for rc in "$HOME"/.bashrc.d/*.sh; do
         if [ -f "$rc" ]; then
             . "$rc"
         fi
