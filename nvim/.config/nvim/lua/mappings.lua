@@ -22,20 +22,3 @@ map("n", "<leader>nn", function()
 		vim.wo.relativenumber = true
 	end
 end)
-
--- force filetype -> parser mapping
-vim.filetype.add({
-  extension = {
-    cs = "c_sharp",
-  },
-})
-
--- toggle relative vs absolute line numbers
-map("n", "<leader>nn", function()
-	if vim.wo.relativenumber then
-		vim.wo.relativenumber = false
-		vim.wo.number = true
-	else
-		vim.wo.relativenumber = true
-	end
-end)

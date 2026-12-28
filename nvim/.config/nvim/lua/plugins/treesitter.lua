@@ -24,11 +24,15 @@ local parsers = {
 
 treesitter.install(parsers)
 
--- force mismatched filetype -> parser mappings in mappings.lua if needed
+-- filetypes don't always match parser names (e.g. sh -> bash), so resolve the
+-- parser at runtime; nvim-treesitter registers its mappings after init.lua
 vim.api.nvim_create_autocmd("FileType", {
-  pattern = parsers,
   callback = function(args)
-    vim.treesitter.start(args.buf)
+    local lang = vim.treesitter.language.get_lang(args.match)
+    if not vim.list_contains(parsers, lang) then
+      return
+    end
+    vim.treesitter.start(args.buf, lang)
     vim.wo.foldexpr = 'v:lua.vim.treesitter.foldexpr()'
     -- vim.wo.foldmethod = 'expr'
     vim.bo.indentexpr = "v:lua.require'nvim-treesitter'.indentexpr()"
