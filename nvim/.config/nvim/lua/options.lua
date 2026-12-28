@@ -6,6 +6,15 @@ vim.api.nvim_set_hl(0, 'Normal', { bg = 'none' })
 -- vim.api.nvim_set_hl(0, 'SignColumn', { bg = 'none' })  -- For the sign column (e.g., git signs)
 -- vim.api.nvim_set_hl(0, 'LineNr', { bg = 'none' })      -- For line numbers
 
--- Set fold method (use zf, zo, zc)
-vim.opt.foldmethod = 'marker'
-vim.opt.foldlevel = 0
+local options = {
+	mouse = "a",
+	number = true,
+	numberwidth = 4,
+	relativenumber = true,
+	smoothscroll = true,
+	ttyfast = true,	
+}
+
+for k, v in pairs(options) do
+	vim.opt[k] = v
+end
